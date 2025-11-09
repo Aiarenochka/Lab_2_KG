@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.canvas.Canvas?>
+
+<VBox fx:id="mainContainer" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="main.controller.Controller" spacing="10" style="-fx-background-color: #f0f0f0;">
+
+    <padding>
+        <Insets top="10" right="10" bottom="10" left="10"/>
+    </padding>
+
+    <HBox spacing="15" alignment="CENTER_LEFT">
+        <Label text="Колір:" style="-fx-font-weight: bold;"/>
+        <ColorPicker fx:id="colorPicker"/>
+
+        <Button fx:id="drawButton" text="Намалювати" onAction="#handleDrawButton"
+                style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-weight: bold;"/>
+
+        <Button fx:id="clearButton" text="Очистити" onAction="#handleClearButton"
+                style="-fx-background-color: #ff6b6b; -fx-text-fill: white; -fx-font-weight: bold;"/>
+
+        <Button fx:id="showCenterButton" text="Центр" onAction="#handleShowCenterPoint"
+                style="-fx-background-color: #2196F3; -fx-text-fill: white; -fx-font-weight: bold;"/>
+    </HBox>
+
+    <Separator/>
+
+    <VBox spacing="5">
+        <Label text="Керування:" style="-fx-font-weight: bold; -fx-text-fill: #333;"/>
+        <Label text="WASD - переміщення, Q/E - масштаб, R/F - поворот, Z - скидання"
+               style="-fx-text-fill: #666; -fx-font-size: 11px;"/>
+        <Label text="Клік мишкою - встановити центр повороту"
+               style="-fx-text-fill: #666; -fx-font-size: 11px;"/>
+    </VBox>
+
+    <Separator/>
+
+    <Canvas fx:id="canvas" width="960" height="500"
+            style="-fx-border-color: #ccc; -fx-border-width: 1; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 2);"/>
+
+</VBox>
